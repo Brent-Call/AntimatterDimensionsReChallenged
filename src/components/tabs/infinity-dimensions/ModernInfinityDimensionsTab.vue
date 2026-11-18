@@ -32,6 +32,7 @@ export default {
     };
   },
   computed: {
+    purchaseMultiplier() { return InfinityDimensions.purchaseMultiplier; },
     tesseractCountString() {
       const extra = this.extraTesseracts > 0 ? ` + ${format(this.extraTesseracts, 2, 2)}` : "";
       return `${formatInt(this.boughtTesseracts)}${extra}`;
@@ -143,6 +144,7 @@ export default {
       purchases each.
     </div>
     <div>You are getting {{ format(powerPerSecond, 2, 0) }} {{ incomeType }} per second.</div>
+    <div>Purchase multiplier: {{formatX(purchaseMultiplier, 0, 0)}}</div>
     <b
       v-if="isEC8Running"
       class="l-infinity-dim-tab__ec8-purchases"

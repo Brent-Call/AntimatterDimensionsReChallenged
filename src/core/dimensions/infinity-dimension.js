@@ -40,7 +40,7 @@ class InfinityDimensionState extends DimensionState {
     super(() => player.dimensions.infinity, tier);
     const UNLOCK_REQUIREMENTS = [
       undefined,
-      DC.E1100,
+      DC.E1000,
       DC.E1900,
       DC.E2400,
       DC.E10500,
@@ -52,8 +52,6 @@ class InfinityDimensionState extends DimensionState {
     this._unlockRequirement = UNLOCK_REQUIREMENTS[tier];
     const COST_MULTS = [null, 1e3, 1e6, 1e8, 1e10, 1e15, 1e20, 1e25, 1e30];
     this._costMultiplier = COST_MULTS[tier];
-    const POWER_MULTS = [null, 50, 30, 10, 5, 5, 5, 5, 5];
-    this._powerMultiplier = POWER_MULTS[tier];
     const BASE_COSTS = [null, 1e8, 1e9, 1e10, 1e20, 1e140, 1e200, 1e250, 1e280];
     this._baseCost = new Decimal(BASE_COSTS[tier]);
     this.ipRequirement = BASE_COSTS[1];
@@ -201,7 +199,7 @@ class InfinityDimensionState extends DimensionState {
   }
 
   get powerMultiplier() {
-    return new Decimal(this._powerMultiplier)
+    return new Decimal(InfinityDimensions.purchaseMultiplier)
       .timesEffectsOf(this._tier === 8 ? GlyphSacrifice.infinity : null)
       .pow(ImaginaryUpgrade(14).effectOrDefault(1));
   }
@@ -357,6 +355,10 @@ export const InfinityDimensions = {
 
   get totalDimCap() {
     return this.HARDCAP_PURCHASES + this.capIncrease;
+  },
+
+  get purchaseMultiplier() {
+    return 5;
   },
 
   canBuy() {
