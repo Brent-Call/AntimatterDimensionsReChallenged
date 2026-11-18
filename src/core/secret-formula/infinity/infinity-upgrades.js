@@ -1,5 +1,6 @@
 // @ts-check
 import { DC } from "../../constants";
+import { DimBoost } from "../../dimboost";
 
 function dimInfinityMult() {
   return Currency.infinitiesTotal.value.times(0.2).plus(1);
@@ -212,9 +213,10 @@ const columnThree = [{
 }, {
   cost: 300000,
   description: () =>
-    `Decrease the number of Dimensions needed for Antimatter Galaxies by ${formatInt(10)}`,
-  effect: 10,
-  effectTarget: "antimatterGalaxyRequirement"
+    `Decrease the number of Dimensions needed for Antimatter Galaxies by ${formatInt(1)} per Dimension Boost`,
+  effect: () => DimBoost.totalBoosts,
+  effectTarget: "antimatterGalaxyRequirement",
+  formatEffect: value => `${formatInt(-value)}`,
 }, {
   cost: 5e6,
   description: "Reduce post-infinity Antimatter Dimension and Tickspeed Upgrade cost multiplier scaling",
