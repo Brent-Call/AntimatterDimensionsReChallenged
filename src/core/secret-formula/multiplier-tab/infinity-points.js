@@ -18,6 +18,7 @@ export const IP = {
     overlay: ["∞", "<i class='fa-solid fa-layer-group' />"],
   },
   base: {
+    //TODO: Account for the penalty imposed by Antimatter Challenge 1.
     name: "Base Infinity Points",
     isBase: true,
     fakeValue: DC.D5,
@@ -47,9 +48,17 @@ export const IP = {
     icon: MultiplierTabIcons.DIVISOR("IP"),
   },
   infinityUpgrade: {
-    name: () => `Infinity Upgrade - Repeatable ${formatX(2)} IP`,
-    multValue: () => InfinityUpgrade.ipMult.effectOrDefault(1),
-    isActive: () => player.break && !Pelle.isDoomed,
+    name: "Infinity Upgrades",
+    multValue: () => {
+      var ipMult = DC.D1;
+      InfinityUpgradesNew.all.forEach((upgrade) => {
+          if (upgrade.config.effectTarget === "ipMult") {
+            ipMult = ipMult.timesEffectOf(upgrade);
+          }
+        });
+      return ipMult;
+    },
+    isActive: () => !Pelle.isDoomed,
     icon: MultiplierTabIcons.UPGRADE("infinity"),
   },
   achievement: {
