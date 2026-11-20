@@ -12,6 +12,16 @@ import { tickspeed } from "../multiplier-tab/tickspeed";
 function tickspeedBasedOnRow(rowNumber) {
   return new Decimal(1 + 0.05 * rowNumber);
 };
+/**
+ * This function checks to see if the current Tickspeed is strictly greater than a certain number of potatoes.
+ * "Potato" is a logarithmic unit of measurement equal to having a Tickspeed of 1e29.
+ * @param {number} potatoAmt The number of potatoes to compare against
+ * @returns {boolean} As if this is a >= operator
+ */
+function comparePotato(potatoAmt) {
+  //Hidden requirement: we also ensure the player doesn't get these Achievements too early.
+  return player.break && Tickspeed.perSecond.gt(DC.E29.pow(potatoAmt));
+}
 
 //The plan for Antimatter Dimensions ReChallenged is for EVERY Achievement in the entire game to have a reward.
 //Kind of like AD: Rewarded.
@@ -678,47 +688,112 @@ export const normalAchievements = [
       GAME_EVENT.SAVE_CONVERTED_FROM_PREVIOUS_VERSION],
     reward: "Dimension Autobuyer bulks are unlimited."
   },
-  // ================================================ //
-  // the rest of them //
-  // ================================================ //
-
-
-  // OTHER
-  /*
+  // =========================== //
+  // ACHIEVEMENT ROW #7 - Potato //
+  // =========================== //
   {
-    id: 52,
-    name: "Age of Automation",
-    description: "Max the interval for Antimatter Dimension and Tickspeed upgrade autobuyers.",
-    checkRequirement: () => Autobuyer.antimatterDimension.zeroIndexed.concat(Autobuyer.tickspeed)
-      .every(a => a.isUnlocked && a.hasMaxedInterval),
-    checkEvent: [GAME_EVENT.REALITY_RESET_AFTER, GAME_EVENT.REALITY_UPGRADE_TEN_BOUGHT]
-  },
-  {
-    id: 53,
-    name: "Definitely not worth it",
-    description: "Max the intervals for all normal autobuyers.",
-    // The upgradeable autobuyers are dimensions, tickspeed, dimension boost,
-    // galaxy, and big crunch (the ones you get from normal challenges).
-    // We don't count autobuyers which can be upgraded via e.g. perks as upgradeable.
-    checkRequirement: () => Autobuyers.upgradeable
-      .every(a => a.isUnlocked && a.hasMaxedInterval),
-    checkEvent: [GAME_EVENT.REALITY_RESET_AFTER, GAME_EVENT.REALITY_UPGRADE_TEN_BOUGHT]
-  },
-  {
-    id: 54,
+    id: 71,
     name: "Faster than a potato",
     get description() { return `Get more than ${format(DC.E29)} ticks per second.`; },
-    checkRequirement: () => Tickspeed.current.exponent <= -26,
+    checkRequirement: () => comparePotato(1),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     autoGenerate: "tickspeedBasedOnRow"
   },
   {
-    id: 62,
+    id: 72,
+    name: "Faster than a squared potato",
+    get description() { return `Get more than ${format(DC.E58)} ticks per second.`; },
+    checkRequirement: () => comparePotato(2),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    autoGenerate: "tickspeedBasedOnRow"
+  },
+  {
+    id: 73,
+    name: "Faster than a cubed potato",
+    get description() { return `Get more than ${format(DC.E87)} ticks per second.`; },
+    checkRequirement: () => comparePotato(3),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    reward: "The 3rd Antimatter Dimension gains a multiplier based on your fastest completion time for Antimatter Challenge 3.",
+    effect: () => {
+      var bestTimeInSeconds = new Decimal(player.challenge.normal.bestTimes[2] / 1000);
+      //Effect is capped at 10^-250 seconds
+      bestTimeInSeconds = bestTimeInSeconds.clampMin(DC.EM250);
+      return bestTimeInSeconds.pow(-7).times(100).plus(1);
+    },
+    effectTarget: "someADs",
+    affectedTiers: [3],
+    formatEffect: value => `${formatX(value, 2, 2)}`
+  },
+  {
+    id: 74,
+    name: "Faster than a fourth-order potato in Antimatter Challenge 4",
+    get description() { return `Get more than ${format(DC.E116)} ticks per second while in Antimatter Challenge 4.`; },
+    checkRequirement: () => NormalChallenge(4).isOnlyActiveChallenge && comparePotato(4),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    get reward() { return `All Galaxies are ${formatPercents(0.25)} stronger.`; },
+    effect: 1.25,
+    effectTarget: "allGalaxyStrength"
+  },
+  {
+    id: 75,
+    name: "Five-dimensional potatoes: Fifth Edition",
+    get description() { return `Get more than ${format(DC.E145)} ticks per second while in Antimatter Challenge 5.`; },
+    checkRequirement: () => NormalChallenge(5).isOnlyActiveChallenge && comparePotato(5),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    get reward() {
+      return `While in Antimatter Challenge 5, the multiplier for buying ${formatInt(10)} Antimatter Dimensions grows ${formatX(5)} as quickly.`;
+    },
+    effect: 5
+    //effectTarget: A special one-off effect; see antimatter-dimension.js for details
+  },
+  {
+    id: 76,
+    name: "Faster than a cubed potato, but in Antimatter Challenge 9",
+    get description() { return `Get more than ${format(DC.E87)} ticks per second while in Antimatter Challenge 9.`; },
+    checkRequirement: () => NormalChallenge(9).isOnlyActiveChallenge && comparePotato(3),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    reward: "Gain ghost Dimension Boosts based on the sum of all Antimatter Challenge completion times.",
+    effect: () => {
+      var sumTimesInSeconds = GameCache.challengeTimeSum.value / 1000;
+      var baseValue = 10 - sumTimesInSeconds / 3;
+      return Math.max(Math.ceil(baseValue), 0);
+    },
+    effectTarget: "ghostDimBoosts",
+    formatEffect: value => {
+      if (value == 0) {
+        return "you need better Antimatter Challenge times";
+      }
+      return "+" + formatInt(value) + " Boosts";
+    }
+  },
+  {
+    id: 77,
     name: "Oh, hey... You're still here?",
     get description() { return `Reach ${format(DC.E8)} Infinity Points per minute.`; },
     checkRequirement: () => Player.bestRunIPPM.exponent >= 8,
-    checkEvent: GAME_EVENT.BIG_CRUNCH_AFTER
+    checkEvent: GAME_EVENT.BIG_CRUNCH_AFTER,
+    get reward() {
+      return `Increase the multiplier for buying ${formatInt(10)} Antimatter Dimensions by ${formatX(1.1, 1, 1)}.`;
+    },
+    effect: 1.1,
+    effectTarget: "buy10Multi"
   },
+  {
+    id: 78,
+    name: "One for each dimension",
+    get description() { return `Play for ${formatInt(8)} days.`; },
+    checkRequirement: () => Time.totalTimePlayed.totalDays >= 8,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    reward: "Gain a multiplier to Antimatter Dimensions based on time played.",
+    effect: () => Math.max(Math.pow(Time.totalTimePlayed.totalDays / 2, 0.05), 1),
+    effectTarget: "allADs",
+    formatEffect: value => `${formatX(value, 2, 2)}`
+  },
+
+
+
+  // OTHER
+  /*
   {
     id: 63,
     name: "A new beginning",
@@ -726,23 +801,6 @@ export const normalAchievements = [
     checkRequirement: () => Currency.infinityPower.gt(1),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER
   },
-  {
-    id: 64,
-    name: "Zero Deaths",
-    description: "Get to Infinity without Dimension Boosts or Antimatter Galaxies while in a Normal Challenge.",
-    checkRequirement: () => player.galaxies === 0 && DimBoost.purchasedBoosts === 0 && NormalChallenge.isRunning,
-    checkEvent: GAME_EVENT.BIG_CRUNCH_BEFORE,
-    get reward() { return `Antimatter Dimensions 1-4 are ${formatPercents(0.25)} stronger.`; },
-    effect: 1.25
-  },
-  {
-    id: 66,
-    name: "Faster than a squared potato",
-    get description() { return `Get more than ${format(DC.E58)} ticks per second.`; },
-    checkRequirement: () => Tickspeed.current.exponent <= -55,
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
-    autoGenerate: "tickspeedBasedOnRow"
-  },*/
   {
     id: 71,
     name: "Infinitely Challenging",
@@ -760,18 +818,6 @@ export const normalAchievements = [
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     get reward() { return `All Antimatter Dimensions are ${formatPercents(0.1)} stronger.`; },
     effect: 1.1
-  },
-  
-  {
-    id: 73,
-    name: "Not a second lost",
-    get description() { return `Complete Antimatter Challenge 5 in under ${formatInt(5)} seconds.`; },
-    checkRequirement: () => NormalChallenge(5).isOnlyActiveChallenge && Time.thisInfinity.totalSeconds <= 5,
-    checkEvent: GAME_EVENT.BIG_CRUNCH_BEFORE,
-    get reward() { return `All Antimatter Dimensions are ${formatPercents(0.4)} stronger, but only in challenges.`; },
-    effect: 1.4,
-    effectCondition: () => Player.isInAnyChallenge
-    //TODO: rework this one to use the new system
   },
   {
     id: 74,
@@ -793,26 +839,12 @@ export const normalAchievements = [
     effect: () => Achievements.power
   },
   {
-    id: 76,
-    name: "One for each dimension",
-    get description() { return `Play for ${formatInt(8)} days.`; },
-    checkRequirement: () => Time.totalTimePlayed.totalDays >= 8,
-    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
-    reward: "Extremely small multiplier to Antimatter Dimensions based on time played.",
-    effect: () => Math.max(Math.pow(Time.totalTimePlayed.totalDays / 2, 0.05), 1),
-    formatEffect: value => `${formatX(value, 2, 2)}`
-  },
-  {
     id: 77,
     name: "1 Million is a lot",
     get description() { return `Reach ${format(1e6)} Infinity Power.`; },
     checkRequirement: () => Currency.infinityPower.exponent >= 6,
     checkEvent: GAME_EVENT.GAME_TICK_AFTER
-  },
-  {
-    id: 78,
-    name: "WIP"
-  },
+  },*/
   {
     id: 81,
     name: "Game Design Is My Passion",

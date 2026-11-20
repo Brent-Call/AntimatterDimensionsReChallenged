@@ -52,7 +52,9 @@ export function getTotalGalaxyPower() {
     effects *= 1.25;
   }
 
-  effects *= Achievements.effectsCached.allGalaxyStrength || 1;
+  if (Achievements.effectsCached) {
+    effects *= Achievements.effectsCached.allGalaxyStrength;
+  }
 
   InfinityUpgradesNew.all.forEach((upgrade) => {
     if (upgrade.config.effectTarget === "allGalaxyStrength") {

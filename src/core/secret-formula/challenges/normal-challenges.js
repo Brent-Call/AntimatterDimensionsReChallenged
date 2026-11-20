@@ -61,7 +61,7 @@ export const normalChallenges = [
     //Compared to vanilla AD, Tickspeed is even weaker.
     //I'm happy with the balancing on this one :D
       () => `the Tickspeed purchase multiplier starts at ${formatX(1.008, 0, 3)} instead of ${formatX(1.1245, 0, 3)}, ` +
-      `but the multiplier from buying ${formatInt(10)} Antimatter Dimensions increases slowly over time.`,
+      `but the multiplier from buying ${formatInt(10)} Antimatter Dimensions increases over time.`,
     reward: "Only outside Challenges, start Infinities with an Antimatter Galaxy"
   },
   {
@@ -101,7 +101,7 @@ export const normalChallenges = [
     isQuickResettable: false,
     //Compared to vanilla AD, this is completely reworked to be compatible with other Challenges for IC1.
     description: "Tickspeed upgrades are much more expensive.",
-    reward: "Upgradeable Tickspeed Autobuyers; also unlock the Dimension Boost, Antimatter Galaxy, and Big Crunch Autobuyers"
+    reward: "Upgradeable Tickspeed Autobuyer; also unlock the Dimension Boost, Antimatter Galaxy, and Big Crunch Autobuyers"
   },
   {
     id: 10,

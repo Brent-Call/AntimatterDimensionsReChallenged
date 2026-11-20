@@ -182,6 +182,9 @@ export class DimBoost {
       return 0;
     }
     var baseAmt = ImaginaryUpgrade(12).effectOrDefault(0) + 2 * NormalChallenge(7).isCompleted;
+    if (Achievements.effectsCached) {
+      baseAmt += Achievements.effectsCached.ghostDimBoosts;
+    }
     return baseAmt * ImaginaryUpgrade(23).effectOrDefault(1);
   }
 

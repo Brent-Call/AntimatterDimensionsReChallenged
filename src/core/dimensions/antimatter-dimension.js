@@ -652,7 +652,7 @@ export const AntimatterDimensions = {
   /**
    * Gets the multiplier for purchasing 10 Antimatter Dimensions, accounting for all ADDITIVE effects
    * (such as Eternity Challenge 3, etc.) but not MULTIPLICATIVE or POWER effects.
-   * @returns {Decimal}
+   * @returns {Decimal} A Decimal value greater than or equal to 1
    */
   get buyTenBASEMultiplier() {
     if (NormalChallenge(7).isRunning) return DC.D1_2.min(1 + DimBoost.totalBoosts / 50);
@@ -662,16 +662,17 @@ export const AntimatterDimensions = {
       EternityChallenge(3).reward
     );
     if (NormalChallenge(5).isRunning) {
-      //Increase by +0.3 per minute spent in this Infinity.
+      //Increase by +0.3 per minute (game-time) spent in this Infinity.
       //This applies BEFORE all multiplicative effects.
-      baseMult = baseMult.plus(0.3 * Time.thisInfinity.totalMinutes);
+      var timeFactor = 0.3 * Achievement(75).effectOrDefault(1);
+      baseMult = baseMult.plus(timeFactor * Time.thisInfinity.totalMinutes);
     }
     return baseMult;
   },
 
   /**
    * Gets the final multiplier for purchasing 10 Antimatter Dimensions, accounting for ALL effects.
-   * @returns {Decimal}
+   * @returns {Decimal} A Decimal value greater than or equal to 1
    */
   get buyTenMultiplier() {
     let mult = this.buyTenBASEMultiplier;

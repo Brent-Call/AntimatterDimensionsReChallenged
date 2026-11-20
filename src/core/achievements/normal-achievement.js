@@ -205,7 +205,8 @@ export const Achievements = {
       buy10Multi: DC.D1,
       specificADMultipliers: Array.repeat(DC.D1, 9),
       dimensionalSacrificeFormulaBoost: 0,
-      startingAntimatter: 10
+      startingAntimatter: 10,
+      ghostDimBoosts: 0
     };
     this.all.forEach( ach => {
       /**
@@ -236,6 +237,9 @@ export const Achievements = {
         break;
       case "buy10Multi":
         this.effectsCached.buy10Multi = this.effectsCached.buy10Multi.timesEffectOf(ach);
+        break;
+      case "ghostDimBoosts":
+        this.effectsCached.ghostDimBoosts += ach.effectOrDefault(0);
         break;
       default:
         if (effectTarget) {

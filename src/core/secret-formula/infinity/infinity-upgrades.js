@@ -104,7 +104,7 @@ const columnTwo = [{
 }, {
   cost: 1,
   description: () => `Increase the multiplier for buying ${formatInt(10)} Antimatter Dimensions`,
-  effect: 1.1,
+  effect: () => 1.1,
   formatEffect: () => `${formatX(AntimatterDimensions.buyTenBASEMultiplier, 0, 2)} ➜ ${formatX(AntimatterDimensions.buyTenBASEMultiplier.times(1.1), 0, 2)}`,
   effectTarget: "buy10Mult",
   //isDisabled: Will be auto-generated.
