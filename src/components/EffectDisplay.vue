@@ -29,6 +29,7 @@ export default {
     return {
       isVisible: false,
       effectValue: 0,
+      effectDisplay: "",
       // Number.MAX_VALUE doesn't really matter here, but we need it because
       // undefined values are not allowed for data properties
       cap: Number.MAX_VALUE,
@@ -44,9 +45,6 @@ export default {
         return "";
       }
       return `${this.reachedCap && !this.ignoreCapped ? "Capped" : this.label}: `;
-    },
-    effectDisplay() {
-      return this.formatEffect(this.reachedCap ? this.cap : this.effectValue);
     }
   },
   watch: {
@@ -139,6 +137,9 @@ export default {
     update() {
       this.updateEffect();
       this.updateCap();
+      if (typeof(this.formatEffect) === "function") {
+        this.effectDisplay = this.formatEffect(this.reachedCap ? this.cap : this.effectValue);
+      }
     }
   }
 };
