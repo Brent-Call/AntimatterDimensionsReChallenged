@@ -73,6 +73,12 @@ export const IP = {
     isActive: () => player.break && !Pelle.isDoomed,
     icon: MultiplierTabIcons.ACHIEVEMENT,
   },
+  memory: {
+    name: "Memories",
+    multValue: () => Memories.getInfinityMultiplier(),
+    isActive: true,
+    icon: MultiplierTabIcons.MEMORY,
+  },
   timeStudy: {
     name: "Time Studies",
     multValue: () => DC.D1.timesEffectsOf(

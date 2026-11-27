@@ -135,6 +135,11 @@ export const MultiplierTabIcons = {
     color: "var(--color-v--base)",
     textColor: "black",
   },
+  MEMORY: {
+    symbol: `<i class="fas fa-sun" />`,
+    color: "var(--color-v--base)",
+    textColor: "black",
+  },
   BREAK_INFINITY: {
     symbol: `<b>∝</b>`,
     color: "var(--color-infinity)",

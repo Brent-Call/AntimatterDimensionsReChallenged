@@ -23,6 +23,12 @@ export const infinities = {
     isActive: () => Achievement(87).isUnlocked,
     icon: MultiplierTabIcons.ACHIEVEMENT,
   },
+  memory: {
+    name: "Memories",
+    multValue: () => Memories.getInfinityMultiplier(),
+    isActive: true,
+    icon: MultiplierTabIcons.MEMORY,
+  },
   timeStudy: {
     name: "Time Study 32",
     multValue: () => TimeStudy(32).effectOrDefault(1),
