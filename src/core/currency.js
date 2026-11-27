@@ -288,6 +288,12 @@ Currency.infinityPoints = new class extends DecimalCurrency {
 Currency.infinityPower = new class extends DecimalCurrency {
   get value() { return player.infinityPower; }
   set value(value) { player.infinityPower = value; }
+  add(amount) {
+    super.add(amount);
+    if (amount.gt(0)) {
+      player.records.totalInfinityPower = player.records.totalInfinityPower.add(amount);
+    }
+  }
 }();
 
 Currency.eternities = new class extends DecimalCurrency {

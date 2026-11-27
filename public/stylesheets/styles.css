@@ -3329,6 +3329,57 @@ br {
 
 /* #endregion Achievements */
 
+/* #region Memories */
+
+.memories-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.memory-fragment {
+  display: inline;
+  width: 16rem;
+  height: 16rem;
+  position: relative;
+  text-align: center;
+  font-family: Typewriter, serif;
+  color: black;
+  border: var(--var-border-width, 0.2rem) solid;
+  border-radius: var(--var-border-radius, 0.8rem);
+  margin: 0 auto;
+  -webkit-user-select: none;
+  user-select: none;
+  padding: 0.5rem;
+}
+
+.memory-fragment.remembered {
+  background: radial-gradient(#5dc960 0%, #4caf50 50%);
+  border-color: #388e3c;
+}
+
+.memory-fragment.forgotten {
+  background-color: gray;
+  border-color: black;
+}
+.memory-fragment.forgotten.affordable:not(:hover) {
+  background-image: radial-gradient(gray 50%, var(--color-infinity) 100%);
+}
+.memory-fragment.forgotten.affordable:hover {
+  background-color: var(--color-infinity);
+  cursor: pointer;
+}
+
+.memory-fragment-title {
+  font-size: 1.4rem;
+}
+
+.memory-fragment > span {
+  font-size: 1rem;
+  text-wrap: balance;
+}
+
+/* #endregion Memories */
+
 /* #region Challenges */
 
 /* #region l-challenges-tab */

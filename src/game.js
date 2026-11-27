@@ -272,6 +272,7 @@ export function gainedInfinities() {
     Achievement(87)
   ).toDecimal();
 
+  infGain = infGain.times(Memories.getInfinityMultiplier());
   infGain = infGain.timesEffectsOf(
     TimeStudy(32),
     RealityUpgrade(5),
@@ -439,6 +440,7 @@ export function gameLoop(passDiff, options = {}) {
   if (!GameStorage.ignoreBackupTimer) player.backupTimer += realDiff;
 
   Achievements.cacheEffects();
+  Memories.cacheEffects();
 
   // For single ticks longer than a minute from the GameInterval loop, we assume that the device has gone to sleep or
   // hibernation - in those cases we stop the interval and simulate time instead. The gameLoop interval automatically

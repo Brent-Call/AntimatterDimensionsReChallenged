@@ -40,6 +40,10 @@ export class PlayerProgress {
     return player.break || this.isEternityUnlocked || this.isRealityUnlocked;
   }
 
+  static memoriesUnlocked() {
+    return player.records.totalInfinityPower.gt(100);
+  }
+
   static replicantiUnlocked() {
     return Replicanti.areUnlocked || this.isEternityUnlocked;
   }

@@ -26,6 +26,9 @@ function comparePotato(potatoAmt) {
 //The plan for Antimatter Dimensions ReChallenged is for EVERY Achievement in the entire game to have a reward.
 //Kind of like AD: Rewarded.
 
+/**
+ * @type {AchievementSpec[]}
+ */
 export const normalAchievements = [
   // ========================================================================= //
   // ACHIEVEMENT ROW #1 - Buy a <tier> Antimatter Dimension for the first time //

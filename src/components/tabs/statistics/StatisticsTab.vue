@@ -12,6 +12,7 @@ export default {
       isDoomed: false,
       realTimeDoomed: TimeSpan.zero,
       totalAntimatter: new Decimal(0),
+      totalInfinityPower: new Decimal(0),
       realTimePlayed: TimeSpan.zero,
       timeSinceCreation: 0,
       secretAchievementCount: 0,
@@ -82,6 +83,7 @@ export default {
     update() {
       const records = player.records;
       this.totalAntimatter.copyFrom(records.totalAntimatter);
+      this.totalInfinityPower.copyFrom(records.totalInfinityPower);
       this.realTimePlayed.setFrom(records.realTimePlayed);
       this.fullTimePlayed = TimeSpan.fromMilliseconds(records.previousRunRealTime + records.realTimePlayed);
       this.secretAchievementCount = SecretAchievements.all.filter(a => a.isUnlocked).length;
@@ -173,7 +175,8 @@ export default {
         General
       </div>
       <div class="c-stats-tab-general">
-        <div>You have made a total of {{ format(totalAntimatter, 2, 1) }} antimatter.</div>
+        <div>You have made a total of {{ format(totalAntimatter, 2, 1) }} Antimatter.</div>
+        <div v-if="totalInfinityPower.gt(0)">You have made a total of {{ format(totalInfinityPower, 2, 1) }} Infinity Power.</div>
         <div>You have played for {{ realTimePlayed }}. (real time)</div>
         <div v-if="reality.isUnlocked">
           Your existence has spanned {{ reality.totalTimePlayed }} of time. (game time)

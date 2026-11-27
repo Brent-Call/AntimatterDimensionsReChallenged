@@ -45,6 +45,7 @@ export * from "./options";
 export * from "./ui";
 
 export * from "./achievements/normal-achievement";
+export * from "./achievements/memories";
 export * from "./achievements/secret-achievement";
 export * from "./achievements/achievement-timer";
 

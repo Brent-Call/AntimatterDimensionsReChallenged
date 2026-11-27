@@ -162,11 +162,20 @@ export const tabs = [
         hidable: true,
       },
       {
+        key: "memories",
+        name: "Memories",
+        symbol: "<i class='fas fa-sun'></i>",
+        component: "MemoriesTab",
+        id: 1,
+        hidable: true,
+        condition: () => PlayerProgress.memoriesUnlocked(),
+      },
+      { //TODO: remove Secret Achievements from the game.
         key: "secret",
         name: "Secret Achievements",
         symbol: "<i class='fas fa-question'></i>",
         component: "SecretAchievementTab",
-        id: 1,
+        id: 2,
         hidable: true,
       }
     ]
