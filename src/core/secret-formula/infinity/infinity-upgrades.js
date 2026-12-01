@@ -35,7 +35,7 @@ function chargedDimInfinityMult() {
  * @type {InfinityUpgradeSpec[]}
  */
 const columnOne = [{
-  cost: 1,
+  cost: 1, //1^0
   description: function() {
     var base = InfinityUpgradesNew.columns[0][8].isBought ? 5 : 3;
     return `The 6th Antimatter Dimension gains a ${formatX(base)} multiplier for each Antimatter Galaxy`
@@ -47,25 +47,25 @@ const columnOne = [{
   effectTarget: [6],
   formatEffect: value => formatX(value),
 }, {
-  cost: 1,
+  cost: 2, //2^1
   description: "1st and 8th Antimatter Dimensions gain a multiplier based on Infinities",
   effect: () => dimInfinityMult(),
   effectTarget: [1, 8],
   formatEffect: value => formatX(value, 1, 1),
 }, {
-  cost: 2,
+  cost: 9, //3^2
   description: "2nd and 7th Antimatter Dimensions gain a multiplier based on Infinities",
   effect: () => dimInfinityMult(),
   effectTarget: [2, 7],
   formatEffect: value => formatX(value, 1, 1)
 }, {
-  cost: 2,
+  cost: 64, //4^3
   description: "3rd and 6th Antimatter Dimensions gain a multiplier based on Infinities",
   effect: () => dimInfinityMult(),
   effectTarget: [3, 6],
   formatEffect: value => formatX(value, 1, 1)
 }, {
-  cost: 6,
+  cost: 625, //5^4
   description: "4th and 5th Antimatter Dimensions gain a multiplier based on Infinities",
   effect: () => dimInfinityMult(),
   effectTarget: [4, 5],
