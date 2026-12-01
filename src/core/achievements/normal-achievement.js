@@ -61,6 +61,10 @@ class AchievementState extends GameMechanicState {
       TabNotification[key].clearTrigger();
       TabNotification[key].tryTrigger();
     }
+    if (this.config.effectTarget == "startingAntimatter") {
+      //Due to how effects are set up, we need to recalculate this value immediately.
+      Achievements.cacheEffects();
+    }
     if (this.id === 85 || this.id === 93) {
       Autobuyer.bigCrunch.bumpAmount(4);
     }
