@@ -14,7 +14,7 @@ export const tabNotifications = {
       },
       {
         parent: "statistics",
-        tab: "multipliers"
+        tab: "prestige runs"
       }
     ],
     condition: () => !PlayerProgress.realityUnlocked() &&
@@ -22,16 +22,24 @@ export const tabNotifications = {
       !PlayerProgress.infinityUnlocked(),
     events: [GAME_EVENT.BIG_CRUNCH_BEFORE]
   },
-  breakInfinity: {
+  unlockStatisticsTab: {
     id: 1,
     tabsToHighLight: [
       {
-        parent: "infinity",
-        tab: "break"
+        parent: "achievements",
+        tab: "normal"
+      },
+      {
+        parent: "statistics",
+        tab: "statistics"
+      },
+      {
+        parent: "statistics",
+        tab: "multipliers"
       }
     ],
-    condition: () => !PlayerProgress.realityUnlocked() &&
-      !PlayerProgress.eternityUnlocked() && Autobuyer.bigCrunch.hasMaxedInterval
+    // Always externally triggered
+    condition: () => true,
   },
   IDUnlock: {
     id: 2,

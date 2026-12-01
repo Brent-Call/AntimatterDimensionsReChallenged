@@ -152,6 +152,7 @@ export const tabs = [
     hideAt: 1.9,
     id: 3,
     hidable: true,
+    condition: () => Achievement(14).isEffectActive,
     subtabs: [
       {
         key: "normal",

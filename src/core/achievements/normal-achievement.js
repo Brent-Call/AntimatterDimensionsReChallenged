@@ -56,6 +56,11 @@ class AchievementState extends GameMechanicState {
   unlock(auto) {
     if (this.isUnlocked) return;
     player.achievementBits[this.row - 1] |= this._bitmask;
+    if (typeof(this.config.triggerTabNotification) === "string") {
+      var key = this.config.triggerTabNotification;
+      TabNotification[key].clearTrigger();
+      TabNotification[key].tryTrigger();
+    }
     if (this.id === 85 || this.id === 93) {
       Autobuyer.bigCrunch.bumpAmount(4);
     }

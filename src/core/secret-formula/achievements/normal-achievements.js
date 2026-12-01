@@ -61,12 +61,12 @@ export const normalAchievements = [
     name: "L4D: Left 4 Dimensions",
     description: "Buy a 4th Antimatter Dimension.",
     checkEvent: GAME_EVENT.ACHIEVEMENT_EVENT_OTHER,
-    //TODO: show (!) notifications on the Statistics tab when unlocked
-    reward: "Unlock the Statistics tab. Also gain a multiplier to the 4th Antimatter Dimension based on how many Dimension Boosts you have.",
+    reward: "Unlock the Achievements and Statistics tabs. Also gain a multiplier to the 4th Antimatter Dimension based on how many Dimension Boosts you have.",
     effect: () => 1 + 0.02 * Math.pow(DimBoost.totalBoosts, 2),
     effectTarget: "someADs",
     affectedTiers: [4],
-    formatEffect: value => `${formatX(value, 2, 2)}`
+    formatEffect: value => `${formatX(value, 2, 2)}`,
+    triggerTabNotification: "unlockStatisticsTab"
   },
   {
     id: 15,
@@ -88,6 +88,7 @@ export const normalAchievements = [
     },
     checkEvent: GAME_EVENT.ACHIEVEMENT_EVENT_OTHER,
     reward: "Unlock Autobuyers for Antimatter Dimensions 1-4.",
+    triggerTabNotification: "newAutobuyer"
   },
   {
     id: 17,
@@ -98,7 +99,8 @@ export const normalAchievements = [
       return `Unlock the Autobuyer for Tickspeed Upgrades. Also multiply starting tickspeed by ${formatX(tickspeedBasedOnRow(1), 2, 2)}.`;
     },
     effect: tickspeedBasedOnRow(1).recip(),
-    effectTarget: "baseTickspeed"
+    effectTarget: "baseTickspeed",
+    //triggerTabNotification: "newAutobuyer" //Disabled for being a bit too spammy
   },
   {
     id: 18,
@@ -110,6 +112,7 @@ export const normalAchievements = [
     },
     checkEvent: GAME_EVENT.ACHIEVEMENT_EVENT_OTHER,
     reward: "Unlock Autobuyers for Antimatter Dimensions 5-8.",
+    //triggerTabNotification: "newAutobuyer" //Disabled for being a bit too spammy
   },
   // ====================================================================== //
   // ACHIEVEMENT ROW #2 - Focused on Dimension Boosts & Antimatter Galaxies //
